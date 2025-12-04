@@ -1,0 +1,130 @@
+{
+  "hallOfFame": [
+    {
+      "rank": 1,
+      "fish": "ปลาบึก",
+      "weight": 87,
+      "player": "คุณต้น",
+      "date": "2025-01",
+      "img": "https://via.placeholder.com/200/1a1a2e/ffd700?text=ปลาบึก"
+    },
+    {
+      "rank": 2,
+      "fish": "ปลาดุก",
+      "weight": 62,
+      "player": "คุณแจ็ค",
+      "date": "2025-01",
+      "img": "https://via.placeholder.com/200/1a1a2e/c0c0c0?text=ปลาดุก"
+    },
+    {
+      "rank": 3,
+      "fish": "ปลาช่อน",
+      "weight": 58,
+      "player": "คุณสมชาย",
+      "date": "2025-01",
+      "img": "https://via.placeholder.com/200/1a1a2e/cd7f32?text=ปลาช่อน"
+    },
+    {
+      "rank": 4,
+      "fish": "ปลาประตู",
+      "weight": 45,
+      "player": "คุณนิเวศน์",
+      "date": "2025-01",
+      "img": "https://via.placeholder.com/200/1a1a2e/00bfff?text=ปลาประตู"
+    },
+    {
+      "rank": 5,
+      "fish": "ปลาเก้า",
+      "weight": 38,
+      "player": "คุณเสวก",
+      "date": "2025-01",
+      "img": "https://via.placeholder.com/200/1a1a2e/7cfc00?text=ปลาเก้า"
+    }
+  ],
+  "fishDifficulty": [
+    {
+      "fish": "ปลานิลยักษ์",
+      "difficulty": "easy",
+      "stars": 2,
+      "img": "https://via.placeholder.com/150/1a1a2e/7CFC00?text=ปลานิล"
+    },
+    {
+      "fish": "ปลากราย",
+      "difficulty": "medium",
+      "stars": 3,
+      "img": "https://via.placeholder.com/150/1a1a2e/FFD700?text=ปลากราย"
+    },
+    {
+      "fish": "ปลากะพงดำ",
+      "difficulty": "hard",
+      "stars": 4,
+      "img": "https://via.placeholder.com/150/1a1a2e/FF7F50?text=ปลากะพง"
+    },
+    {
+      "fish": "ปลาบึก",
+      "difficulty": "veryhard",
+      "stars": 5,
+      "img": "https://via.placeholder.com/150/1a1a2e/FF4136?text=ปลาบึก"
+    },
+    {
+      "fish": "ราชันย์ปลามังกร",
+      "difficulty": "legendary",
+      "stars": 5,
+      "img": "https://via.placeholder.com/150/1a1a2e/9400D3?text=ปลามังกร"
+    }
+  ],
+  "leaderboard": [
+    {
+      "rank": 1,
+      "player": "คุณต้น",
+      "weight": 87
+    },
+    {
+      "rank": 2,
+      "player": "คุณเอ้",
+      "weight": 82
+    },
+    {
+      "rank": 3,
+      "player": "คุณบอล",
+      "weight": 78
+    },
+    {
+      "rank": 4,
+      "player": "คุณหนึ่ง",
+      "weight": 74
+    },
+    {
+      "rank": 5,
+      "player": "คุณรัน",
+      "weight": 71
+    }
+  ],
+  "tournament": {
+    "name": "Fishing Royale",
+    "endDate": "2025-01-30T23:59:59Z",
+    "badges": [
+      {
+        "id": "b1",
+        "name": "King of Barramundi",
+        "description": "จับ Barramundi > 10 kg ในทัวร์นาเม้นนี้",
+        "icon": "https://via.placeholder.com/54/1a1a2e/ffd700?text=🏆",
+        "minWeight": 10
+      },
+      {
+        "id": "b2",
+        "name": "ราชานิลรายเดือน",
+        "description": "คะแนนรวมสูงสุดประจำเดือน",
+        "icon": "https://via.placeholder.com/54/1a1a2e/00ff9d?text=👑",
+        "minWeight": 0
+      },
+      {
+        "id": "b3",
+        "name": "ไม้บึ้ก 10 kg+",
+        "description": "รางวัลพิเศษสำหรับปลาน้ำหนัก 10kg ขึ้นไป",
+        "icon": "https://via.placeholder.com/54/1a1a2e/ffa500?text=⭐",
+        "minWeight": 10
+      }
+    ]
+  }
+}

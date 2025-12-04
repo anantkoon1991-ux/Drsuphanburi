@@ -1,0 +1,1263 @@
+/* ============================================
+   🎮 GAMIFICATION STYLES - Hall of Fame, Leaderboard, Tournament
+   ============================================ */
+
+/* 🏆 HALL OF FAME GRID */
+.hof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* HOF CARD */
+.hof-card {
+    position: relative;
+    background: rgba(20, 20, 20, 0.55);
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    overflow: visible;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.hof-card:hover {
+    transform: translateY(-8px) scale(1.03) rotateX(2deg) rotateY(2deg);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Particle Effect เหรียญทองปลิวเบา */
+.hof-card::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    border-radius: 18px;
+}
+
+.hof-card:hover::before {
+    animation: particleFloat 3s ease-in-out infinite;
+    opacity: 1;
+}
+
+/* HOF RANK BADGE */
+.hof-rank {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #fff;
+    font-size: 0.9rem;
+    z-index: 10;
+}
+
+.rank-1 {
+    background: linear-gradient(135deg, #d4af37, #f3e5ab);
+    color: #000;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+.rank-2 {
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    color: #000;
+    box-shadow: 0 0 10px rgba(192, 192, 192, 0.4);
+}
+
+.rank-3 {
+    background: linear-gradient(135deg, #cd7f32, #daa520);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(205, 127, 50, 0.4);
+}
+
+.rank-4 {
+    background: linear-gradient(135deg, #4169e1, #6495ed);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(65, 105, 225, 0.3);
+}
+
+.rank-5 {
+    background: linear-gradient(135deg, #32cd32, #90ee90);
+    color: #000;
+    box-shadow: 0 0 10px rgba(50, 205, 50, 0.3);
+}
+
+/* HOF FISH IMAGE */
+.hof-fish-img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    aspect-ratio: 1/1;
+    margin: 10px 0;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.2));
+    transition: all 0.3s ease;
+    animation: floatingFish 4s ease-in-out infinite;
+}
+
+.hof-card:hover .hof-fish-img {
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+    transform: scale(1.05) translateY(-5px);
+    animation: floatingFish 2.5s ease-in-out infinite;
+}
+
+/* HOF CONTENT */
+.hof-content {
+    text-align: center;
+}
+
+.hof-content h3 {
+    margin: 10px 0 5px 0;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.hof-weight {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #d4af37;
+    margin: 8px 0;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.hof-player {
+    color: #ddd;
+    font-size: 0.9rem;
+    margin: 8px 0;
+}
+
+.hof-date {
+    color: #00ff9d;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* ============================================
+   📊 CUSTOM TABLE STYLES
+   ============================================ */
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(20, 20, 20, 0.4);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.custom-table thead {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0, 255, 157, 0.15));
+    border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.custom-table th {
+    padding: 16px 12px;
+    text-align: left;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    font-size: 0.95rem;
+}
+
+.custom-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.custom-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.12);
+    box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.08);
+}
+
+.custom-table tbody tr:hover td {
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+}
+
+.custom-table td {
+    padding: 14px 12px;
+    color: #ddd;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.custom-table td:first-child {
+    color: #ffd700;
+    font-weight: bold;
+    width: 60px;
+    text-align: center;
+    position: relative;
+    font-size: 1.1rem;
+}
+
+/* Leaderboard Crown for Rank 1 */
+.custom-table tbody tr:first-child td:first-child::before {
+    content: '👑';
+    display: block;
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 10px #ffd700);
+    animation: crownPulse 2s ease-in-out infinite;
+}
+
+/* Leaderboard Color Classes */
+.lb-rank-1 { color: #ffd700; font-weight: 900; }
+.lb-rank-2 { color: #c0c0c0; font-weight: 800; }
+.lb-rank-3 { color: #cd7f32; font-weight: 800; }
+.lb-rank-4 { color: #4169e1; font-weight: 700; }
+.lb-rank-5 { color: #00ff9d; font-weight: 700; }
+
+.custom-table td img {
+    max-width: 45px;
+    max-height: 45px;
+    border-radius: 5px;
+    filter: brightness(1.1);
+}
+
+/* ============================================
+   🏆 TOURNAMENT BANNER
+   ============================================ */
+
+.tour-banner {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(0, 255, 157, 0.05));
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.05);
+    backdrop-filter: blur(10px);
+    animation: bannerGlow 3s ease-in-out infinite;
+}
+
+.tour-banner h2 {
+    margin: 0 0 15px 0;
+}
+
+.tour-banner p {
+    margin: 15px 0;
+}
+
+@keyframes bannerGlow {
+    0%, 100% {
+        box-shadow: 0 8px 30px rgba(212, 175, 55, 0.2), inset 0 0 20px rgba(212, 175, 55, 0.05);
+    }
+    50% {
+        box-shadow: 0 8px 40px rgba(212, 175, 55, 0.35), inset 0 0 30px rgba(212, 175, 55, 0.1);
+    }
+}
+
+/* ============================================
+   🎯 DIFFICULTY COLOR SYSTEM
+   ============================================ */
+
+/* Difficulty Colors from Easy to Hard */
+.difficulty-1 { color: #7CFC00; font-weight: 700; text-shadow: 0 0 8px rgba(124, 252, 0, 0.5); }
+.difficulty-2 { color: #ADFF2F; font-weight: 700; text-shadow: 0 0 8px rgba(173, 255, 47, 0.4); }
+.difficulty-3 { color: #FFD700; font-weight: 700; text-shadow: 0 0 8px rgba(255, 215, 0, 0.4); }
+.difficulty-4 { color: #FF8C00; font-weight: 800; text-shadow: 0 0 8px rgba(255, 140, 0, 0.5); }
+.difficulty-5 { color: #FF1493; font-weight: 900; text-shadow: 0 0 8px rgba(255, 20, 147, 0.5); }
+
+/* Difficulty Progress Bar */
+.difficulty-bar {
+    display: flex;
+    gap: 3px;
+    margin-top: 5px;
+    align-items: center;
+}
+
+.difficulty-star {
+    font-size: 1rem;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.difficulty-star.active {
+    opacity: 1;
+    text-shadow: 0 0 8px currentColor;
+    animation: starGlow 1.5s ease-in-out infinite;
+}
+
+/* ============================================
+   ✨ ANIMATIONS
+   ============================================ */
+
+@keyframes floatingFish {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes particleFloat {
+    0% {
+        background-position: 0 0;
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        background-position: 20px 20px;
+        opacity: 0;
+    }
+}
+
+@keyframes crownPulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+@keyframes starGlow {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* ============================================
+   🎯 BTN CARD ACTION
+   ============================================ */
+
+.btn-card-action {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #d4af37, #ffd700);
+    color: #000;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    cursor: pointer;
+}
+
+.btn-card-action:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+
+/* ============================================
+   📱 RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .hof-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+
+    .custom-table {
+        font-size: 0.85rem;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        padding: 10px 8px;
+    }
+
+    .tour-banner {
+        padding: 25px;
+    }
+
+    .tour-banner h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hof-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-table {
+        font-size: 0.8rem;
+    }
+
+    .custom-table th,
+    .custom-table td {
+        padding: 8px 6px;
+    }
+
+    .hof-card {
+        padding: 15px;
+    }
+
+    .hof-fish-img {
+        height: 120px;
+    }
+
+    .hof-weight {
+        font-size: 1.2rem;
+    }
+
+    .tour-banner {
+        padding: 20px;
+    }
+}
+
+/* ---------------------------
+   Patch 1.1 — Hall of Fame Styles (Dynamic Rendering)
+   --------------------------- */
+
+#hall-of-fame .hof-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* Dynamic HOF Card (Patch 1.1) */
+.hof-card {
+    position: relative;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    transform-style: preserve-3d;
+    transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
+    cursor: pointer;
+    overflow: visible;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.hof-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Fish image aspect ratio */
+.hof-card .hof-fish-img {
+    width: 100%;
+    height: 150px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 0.6rem auto;
+    will-change: transform;
+}
+
+/* Fish floating animation */
+.hof-card .hof-fish-img.float {
+    animation: fishFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes fishFloat {
+    0% { transform: translateY(0px) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(-1deg); }
+}
+
+/* Rank badge (dynamic) */
+.hof-rank-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #111;
+    background: linear-gradient(135deg, rgba(255,215,0,1), rgba(255,180,0,0.9));
+    box-shadow: 0 6px 18px rgba(255,160,0,0.12), 0 0 10px rgba(255,215,0,0.06);
+    transform: translateZ(20px);
+    z-index: 6;
+    border: 2px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+}
+
+.hof-rank-badge.rank-1 {
+    background: linear-gradient(135deg, #FFD700, #FFC107);
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.hof-rank-badge.rank-2 {
+    background: linear-gradient(135deg, #C0C0C0, #BDBDBD);
+    box-shadow: 0 6px 18px rgba(192, 192, 192, 0.3), 0 0 10px rgba(192, 192, 192, 0.2);
+}
+
+.hof-rank-badge.rank-3 {
+    background: linear-gradient(135deg, #CD7F32, #B87333);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(205, 127, 50, 0.3), 0 0 10px rgba(205, 127, 50, 0.2);
+}
+
+.hof-rank-badge.rank-4 {
+    background: linear-gradient(135deg, #00BFFF, #007ACC);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 150, 255, 0.3), 0 0 10px rgba(0, 150, 255, 0.2);
+}
+
+.hof-rank-badge.rank-5 {
+    background: linear-gradient(135deg, #7CFC00, #32CD32);
+    color: #013220;
+    box-shadow: 0 6px 18px rgba(124, 252, 0, 0.3), 0 0 10px rgba(124, 252, 0, 0.2);
+}
+
+/* Particle shimmer (CSS-only) */
+.hof-card::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto 0;
+    width: 160%;
+    height: 160%;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,230,150,0.12) 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 40%, rgba(255,215,100,0.06) 0 2px, transparent 3px);
+    pointer-events: none;
+    animation: particleDrift 8s linear infinite;
+    opacity: 0.95;
+    mix-blend-mode: screen;
+}
+
+@keyframes particleDrift {
+    0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0.85; }
+    50% { transform: translateY(-12px) translateX(8px) rotate(6deg); opacity: 0.92; }
+    100% { transform: translateY(0) translateX(0) rotate(0); opacity: 0.85; }
+}
+
+/* Card body text */
+.hof-card-body {
+    text-align: center;
+}
+
+.hof-fish-name {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.hof-fish-meta {
+    color: #ddd;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+/* Mobile responsive */
+@media (max-width: 560px) {
+    #hall-of-fame .hof-list {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+    }
+
+    .hof-card {
+        padding: 0.75rem;
+    }
+
+    .hof-card .hof-fish-img {
+        height: 120px;
+    }
+
+    .hof-fish-name {
+        font-size: 0.9rem;
+    }
+
+    .hof-fish-meta {
+        font-size: 0.75rem;
+    }
+}
+
+/* ---------------------------
+   Patch 1.2 — Difficulty Table Styles
+   --------------------------- */
+
+#fish-difficulty {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.difficulty-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+/* Difficulty Card */
+.diff-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.25));
+    padding: 1rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.diff-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.55), 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+/* Fish image */
+.diff-fish-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.15));
+}
+
+/* Difficulty color indicator tag */
+.diff-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    color: #111;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Difficulty Color Mapping */
+.diff-easy {
+    background: #7CFC00;
+    box-shadow: 0 4px 10px rgba(124, 252, 0, 0.3);
+}
+
+.diff-medium {
+    background: #FFD700;
+    box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+}
+
+.diff-hard {
+    background: #FF7F50;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 127, 80, 0.3);
+}
+
+.diff-veryhard {
+    background: #FF4136;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 65, 54, 0.3);
+}
+
+.diff-legendary {
+    background: linear-gradient(135deg, #9400D3, #FF1493);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(148, 0, 211, 0.4);
+}
+
+/* Progress Stars */
+.diff-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.6rem;
+    gap: 2px;
+    min-height: 28px;
+}
+
+.diff-stars span {
+    font-size: 1.3rem;
+    filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+    transition: transform 160ms ease;
+}
+
+.diff-stars span:hover {
+    transform: scale(1.15);
+}
+
+/* Fish name */
+.diff-info {
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+.diff-info strong {
+    display: block;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .difficulty-list {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+    }
+
+    #fish-difficulty {
+        padding: 1.5rem 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .difficulty-list {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .diff-card {
+        padding: 0.8rem;
+    }
+
+    .diff-fish-img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .diff-info strong {
+        font-size: 1rem;
+    }
+
+    .diff-stars span {
+        font-size: 1.1rem;
+    }
+}
+
+/* ---------------------------
+   Patch 1.3 — Leaderboard Styles (Premium Upgrade)
+   --------------------------- */
+
+#leaderboard {
+    padding: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Leaderboard Item */
+.lb-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+.lb-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Background expand bar */
+.lb-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.35), rgba(0, 0, 0, 0));
+    transition: width 0.35s ease;
+    z-index: 1;
+}
+
+.lb-item:hover .lb-bar {
+    width: 100%;
+}
+
+/* Crown */
+.lb-crown {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 55px;
+    filter: drop-shadow(0 0 6px gold);
+    z-index: 5;
+}
+
+/* Rank Number */
+.lb-rank {
+    font-size: 1.6rem;
+    width: 60px;
+    font-weight: 900;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+}
+
+/* Player Name */
+.lb-player {
+    flex: 1;
+    font-size: 1.2rem;
+    padding-left: 0.5rem;
+    font-weight: 600;
+    z-index: 3;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+    color: #ddd;
+}
+
+.lb-item:hover .lb-player {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+/* Weight */
+.lb-weight {
+    font-size: 1.3rem;
+    font-weight: 700;
+    z-index: 3;
+    color: #d4af37;
+    text-shadow: 0 0 4px rgba(212, 175, 55, 0.4);
+}
+
+.lb-item:hover .lb-weight {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+/* Rank Color Themes */
+.rank-1 .lb-rank {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.rank-2 .lb-rank {
+    color: #c0c0c0;
+    text-shadow: 0 0 8px rgba(192, 192, 192, 0.6);
+}
+
+.rank-3 .lb-rank {
+    color: #cd7f32;
+    text-shadow: 0 0 8px rgba(205, 127, 50, 0.6);
+}
+
+.rank-4 .lb-rank {
+    color: #3ba7ff;
+    text-shadow: 0 0 8px rgba(59, 167, 255, 0.6);
+}
+
+.rank-5 .lb-rank {
+    color: #3bff8a;
+    text-shadow: 0 0 8px rgba(59, 255, 138, 0.6);
+}
+
+.rank-6 .lb-rank,
+.rank-7 .lb-rank,
+.rank-8 .lb-rank,
+.rank-9 .lb-rank,
+.rank-10 .lb-rank {
+    color: #48f0ff;
+    text-shadow: 0 0 8px rgba(72, 240, 255, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lb-item {
+        padding: 0.8rem 1rem;
+    }
+
+    .lb-rank {
+        font-size: 1.4rem;
+        width: 50px;
+    }
+
+    .lb-player {
+        font-size: 1.1rem;
+    }
+
+    .lb-weight {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .lb-rank {
+        width: 40px;
+        font-size: 1.35rem;
+    }
+
+    .lb-player {
+        font-size: 1.05rem;
+        padding-left: 0.25rem;
+    }
+
+    .lb-weight {
+        font-size: 1.15rem;
+    }
+
+    .lb-item {
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+}
+
+/* ---------------------------
+   Patch 1.4 — Tournament Styles (Premium Upgrade)
+   --------------------------- */
+
+.tournament-card {
+    display: flex;
+    gap: 1.2rem;
+    align-items: stretch;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.18));
+    padding: 1.2rem;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.tournament-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.tournament-right {
+    width: 320px;
+}
+
+.tournament-hero {
+    padding: 0;
+}
+
+.tournament-name {
+    font-size: 1.4rem;
+    margin: 0 0 0.3rem 0;
+    color: #fff;
+    font-weight: 700;
+}
+
+.tournament-sub {
+    color: #ddd;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.tournament-countdown {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ffd54a;
+    margin-top: 0.4rem;
+    line-height: 1.4;
+}
+
+.tournament-cta {
+    margin-top: 0.4rem;
+}
+
+/* CTA button */
+.btn-primary {
+    background: linear-gradient(90deg, #ffb300, #ffd54a);
+    border: none;
+    color: #081218;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255, 180, 0, 0.12);
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(255, 180, 0, 0.25);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Badge list */
+.tournament-right h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin: 0 0 0.8rem 0;
+    font-weight: 700;
+}
+
+.badge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
+}
+
+.badge {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    padding: 0.6rem;
+    border-radius: 10px;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.badge:hover {
+    transform: translateX(4px);
+}
+
+.badge img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.badge .badge-meta {
+    flex: 1;
+}
+
+.badge-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.badge-desc {
+    font-weight: 400;
+    font-size: 0.85rem;
+    opacity: 0.9;
+    color: #ddd;
+    line-height: 1.3;
+    margin-top: 0.2rem;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-panel {
+    position: relative;
+    z-index: 2;
+    width: 420px;
+    max-width: 90%;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.96), rgba(20, 20, 24, 0.98));
+    padding: 1.2rem;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.modal-panel h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #ffd700;
+}
+
+/* Form */
+#tournament-signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+#tournament-signup-form label {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    display: block;
+}
+
+#tournament-signup-form input {
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+#tournament-signup-form input:focus {
+    outline: none;
+    border-color: rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.05);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+#signup-feedback {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #ffd54a;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .tournament-card {
+        flex-direction: column;
+    }
+
+    .tournament-right {
+        width: 100%;
+    }
+
+    .badge-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 0.8rem;
+    }
+
+    .badge {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.8rem;
+    }
+
+    .badge img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .tournament-name {
+        font-size: 1.2rem;
+    }
+
+    .modal-panel {
+        width: 90%;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .tournament-card {
+        padding: 0.8rem;
+        gap: 0.8rem;
+    }
+
+    .tournament-name {
+        font-size: 1.1rem;
+    }
+
+    .tournament-sub {
+        font-size: 0.9rem;
+    }
+
+    .tournament-countdown {
+        font-size: 0.95rem;
+    }
+
+    .tournament-right h4 {
+        font-size: 0.95rem;
+    }
+
+    .badge {
+        padding: 0.5rem;
+    }
+
+    .badge img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .badge-name {
+        font-size: 0.9rem;
+    }
+
+    .badge-desc {
+        font-size: 0.8rem;
+    }
+
+    .btn-primary {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+}
